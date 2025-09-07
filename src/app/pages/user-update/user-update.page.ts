@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, NgModule } from '@angular/core';
 import { IUser } from '../../models/iuser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserService } from '../../services/user-service';
@@ -12,9 +12,9 @@ import {
 
 @Component({
   selector: 'app-user-update.page.ts',
-  imports: [ReactiveFormsModule],
-  templateUrl: './user-update.page.ts.html',
-  styleUrl: './user-update.page.ts.scss',
+  imports: [ReactiveFormsModule, ],
+  templateUrl: './user-update.page.html',
+  styleUrl: './user-update.page.scss',
 })
 export class UserUpdatePageTs {
   id: String | null = null;

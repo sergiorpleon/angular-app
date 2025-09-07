@@ -4,21 +4,21 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('../app/pages/user-list/user-list.page.ts').then(
+      import('./pages/user-list/user-list.page').then(
         (m) => m.UserListPageTs
       ),
   },
   {
     path: 'create',
     loadComponent: () =>
-      import('../app/pages/user-update/user-update.page.ts').then(
+      import('./pages/user-update/user-update.page').then(
         (m) => m.UserUpdatePageTs
       ),
   },
   {
     path: 'detail/:id',
     loadComponent: () =>
-      import('../app/pages/user-detail/user-detail.page.ts').then(
+      import('./pages/user-detail/user-detail.page').then(
         (m) => m.UserDetailPageTs
       ),
   },
@@ -26,14 +26,14 @@ export const routes: Routes = [
   {
     path: 'edit/:id',
     loadComponent: () =>
-      import('../app/pages/user-update/user-update.page.ts').then(
+      import('./pages/user-update/user-update.page').then(
         (m) => m.UserUpdatePageTs
       ),
   },
   {
     path: 'delete/:id',
     loadComponent: () =>
-      import('../app/pages/user-delete/user-delete.page.ts').then(
+      import('./pages/user-delete/user-delete.page').then(
         (m) => m.UserDeletePageTs
       ),
   },

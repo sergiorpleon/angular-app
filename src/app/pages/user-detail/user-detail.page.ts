@@ -6,8 +6,8 @@ import { IUser } from '../../models/iuser';
 @Component({
   selector: 'app-user-detail.page.ts',
   imports: [],
-  templateUrl: './user-detail.page.ts.html',
-  styleUrl: './user-detail.page.ts.scss'
+  templateUrl: './user-detail.page.html',
+  styleUrl: './user-detail.page.scss'
 })
 export class UserDetailPageTs implements OnInit{
   id: String|null = null;

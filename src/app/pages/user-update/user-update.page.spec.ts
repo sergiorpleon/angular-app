@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UserDetailPageTs } from './user-detail.page.ts';
+import { UserUpdatePageTs } from './user-update.page';
 
-describe('UserDetailPageTs', () => {
-  let component: UserDetailPageTs;
-  let fixture: ComponentFixture<UserDetailPageTs>;
+describe('UserUpdatePageTs', () => {
+  let component: UserUpdatePageTs;
+  let fixture: ComponentFixture<UserUpdatePageTs>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserDetailPageTs]
+      imports: [UserUpdatePageTs]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(UserDetailPageTs);
+    fixture = TestBed.createComponent(UserUpdatePageTs);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

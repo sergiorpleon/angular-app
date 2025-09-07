@@ -1,0 +1,22 @@
+nav{
+    padding: 10px 0px;
+    margin: 0px;
+    display: flex;
+    flex-direction: row;
+    align-content: flex-start;
+}
+
+nav>span{
+    margin: 0px 20px;
+}
+
+section.messaje{
+    background-color: cadetblue;
+}
+
+section.pages{
+    margin: 20px;
+}
+a{
+    margin-right: 10px;
+}

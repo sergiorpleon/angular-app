@@ -9,8 +9,8 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-user-list.page.ts',
   imports: [RouterLink, UserFilterPipe, FormsModule],
-  templateUrl: './user-list.page.ts.html',
-  styleUrl: './user-list.page.ts.scss'
+  templateUrl: './user-list.page.html',
+  styleUrl: './user-list.page.scss'
 })
 export class UserListPageTs implements OnInit{
   userService$ = inject(UserService);

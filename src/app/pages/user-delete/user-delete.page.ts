@@ -5,8 +5,8 @@ import { UserService } from '../../services/user-service';
 @Component({
   selector: 'app-user-delete.page.ts',
   imports: [],
-  templateUrl: './user-delete.page.ts.html',
-  styleUrl: './user-delete.page.ts.scss',
+  templateUrl: './user-delete.page.html',
+  styleUrl: './user-delete.page.scss',
 })
 export class UserDeletePageTs implements OnInit {
   id: String | null = null;

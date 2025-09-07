@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UserDeletePageTs } from './user-delete.page.ts';
+import { UserDeletePageTs } from './user-delete.page.js';
 
 describe('UserDeletePageTs', () => {
   let component: UserDeletePageTs;

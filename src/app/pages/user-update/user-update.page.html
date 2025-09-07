@@ -1,0 +1,20 @@
+@if(id){
+    <h2>User update!</h2>
+}@else{
+    <h2>User create!</h2>
+}
+
+<form [formGroup]="userForm" (ngSubmit)="handleSubmit()">
+  <div>
+    <span>Name:</span>
+    <input name="name" type="text" formControlName="name" />
+    
+  </div>
+  <div>
+    <span>Email:</span>
+    <input name="email" type="email" formControlName="email" /></div>
+  <div>
+    <span>Age:</span>
+    <input name="age" type="number" formControlName="age" /></div>
+  <button type="submit">Submit</button>
+</form>
