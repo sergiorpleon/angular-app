@@ -1,5 +1,8 @@
 <p>user list works!</p>
 <a routerLink="create">Create</a>
+<div>
+  <input type="text" [(ngModel)]="filterName" />
+</div>
 <table>
   <thead>
     <tr>
@@ -11,7 +14,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (user of users; track user.id) {
+    @for (user of (users|userFilter:filterName); track user.id) {
     <tr>
       <td>{{user.id}}</td>
       <td>{{user.email}}</td>
