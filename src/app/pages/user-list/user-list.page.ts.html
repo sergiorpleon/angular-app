@@ -1,0 +1,28 @@
+<p>user list works!</p>
+<a routerLink="create">Create</a>
+<table>
+  <thead>
+    <tr>
+      <td>Id</td>
+      <td>Email</td>
+      <td>Name</td>
+      <td>Edad</td>
+      <td>Actions</td>
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of users; track user.id) {
+    <tr>
+      <td>{{user.id}}</td>
+      <td>{{user.email}}</td>
+      <td>{{user.name}}</td>
+      <td>{{user.age}}</td>
+      <td>
+        <a routerLink="detail/{{user.id}}">View</a>
+        <a routerLink="/edit/{{user.id}}">Edit</a>
+        <a routerLink="/delete/{{user.id}}">Delete</a>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
