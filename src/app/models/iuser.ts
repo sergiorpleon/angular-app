@@ -5,3 +5,10 @@ export interface IUser {
     email:String,
     password: String,
 }
+
+export interface RequestUser {
+    age: String,
+    name: String,
+    email:String,
+    password:String,
+}

@@ -53,6 +53,12 @@ export class UserUpdatePageTs {
     //+this.userForm.valid)
     if(this.userForm.valid){
       console.log(this.userForm.value);
+      this.userService.createUser({
+        name: this.userForm.value['name'],
+        email: this.userForm.value['email'],
+        age: String(this.userForm.value['age']),
+        password: "password"
+      })
     }
   }
 }

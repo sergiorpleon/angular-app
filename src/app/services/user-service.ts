@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { IUser } from '../models/iuser';
+import { IUser, RequestUser } from '../models/iuser';
 import { BehaviorSubject, tap } from 'rxjs';
 
 @Injectable({
@@ -18,7 +18,8 @@ export class UserService {
     this.api.get<IUser[]>(this.URL).subscribe(data => this.users$.next(data));
   }
 
-  getUser(id: String){
-    return this.users$.subscribe(users=> users.filter(user => user.id === id))
+  createUser(user: RequestUser){
+    this.api.post<IUser>(this.URL, user).subscribe(data => this.users$.next([...this.users$.getValue(), data]));
   }
+
 }
