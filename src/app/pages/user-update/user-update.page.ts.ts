@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { IUser } from '../../models/iuser';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UserService } from '../../services/user-service';
 import {
   FormBuilder,
@@ -23,6 +23,7 @@ export class UserUpdatePageTs {
   fb = inject(FormBuilder);
 
   route = inject(ActivatedRoute);
+  router = inject(Router);
   userService = inject(UserService);
 
   ngOnInit(): void {
@@ -40,7 +41,7 @@ export class UserUpdatePageTs {
         Validators.required,
         Validators.email,
       ]),
-      age: new FormControl(Number(this.user.age), [
+      age: new FormControl((this.user.age?Number(this.user.age):null), [
         Validators.required,
         Validators.min(18),
       ]),
@@ -75,7 +76,7 @@ export class UserUpdatePageTs {
           email: this.userForm.value['email'],
           age: String(this.userForm.value['age']),
           password: 'password',
-        });
+        }).subscribe(()=>this.router.navigate([""]));
       }
     }
   }

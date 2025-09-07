@@ -19,7 +19,7 @@ export class UserService {
   }
 
   createUser(user: RequestUser){
-    this.api.post<IUser>(this.URL, user).subscribe(data => this.users$.next([...this.users$.getValue(), data]));
+    return this.api.post<IUser>(this.URL, user).pipe(tap(data => this.users$.next([...this.users$.getValue(), data])));
   }
 
   updateUser(id:String, user: RequestUser){
@@ -27,7 +27,7 @@ export class UserService {
   }
 
   deleteUser(id: String){
-    this.api.delete<IUser>(this.URL+"/"+id).subscribe(data => this.users$.next(this.users$.getValue().filter(user=>user.id!==id)));
+    return this.api.delete<IUser>(this.URL+"/"+id).pipe(tap(data => this.users$.next(this.users$.getValue().filter(user=>user.id!==id))));
   }
 
 }
