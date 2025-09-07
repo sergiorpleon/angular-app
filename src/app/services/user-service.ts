@@ -22,4 +22,12 @@ export class UserService {
     this.api.post<IUser>(this.URL, user).subscribe(data => this.users$.next([...this.users$.getValue(), data]));
   }
 
+  updateUser(id:String, user: RequestUser){
+    this.api.put<IUser>(this.URL+"/"+id, user).subscribe(data => this.users$.next([...this.users$.getValue(), data]));
+  }
+
+  deleteUser(id: String){
+    this.api.delete<IUser>(this.URL+"/"+id).subscribe(data => this.users$.next(this.users$.getValue().filter(user=>user.id!==id)));
+  }
+
 }

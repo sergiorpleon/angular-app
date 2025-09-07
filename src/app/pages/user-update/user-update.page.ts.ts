@@ -18,7 +18,7 @@ import {
 })
 export class UserUpdatePageTs {
   id: String | null = null;
-  user?: IUser;
+  user: IUser = { id: '', name: '', email: '', age: '', password: '' };
   userForm!: FormGroup;
   fb = inject(FormBuilder);
 
@@ -32,9 +32,18 @@ export class UserUpdatePageTs {
     }
 
     this.userForm = this.fb.group({
-      name: new FormControl('', [Validators.required, Validators.minLength(3)]),
-      email: new FormControl('', [Validators.required, Validators.email]),
-      age: new FormControl('', [Validators.required, Validators.min(18)]),
+      name: new FormControl(this.user.name, [
+        Validators.required,
+        Validators.minLength(3),
+      ]),
+      email: new FormControl(this.user.email, [
+        Validators.required,
+        Validators.email,
+      ]),
+      age: new FormControl(Number(this.user.age), [
+        Validators.required,
+        Validators.min(18),
+      ]),
     });
 
     //subscribe(param => {this.id = param.get("id"), console.log(param.get("id"))});
@@ -47,18 +56,27 @@ export class UserUpdatePageTs {
     });
   }
 
-  handleSubmit(){
+  handleSubmit() {
     //event.preventDefault();
-    console.log("entro");
+    console.log('entro');
     //+this.userForm.valid)
-    if(this.userForm.valid){
+    if (this.userForm.valid) {
       console.log(this.userForm.value);
-      this.userService.createUser({
-        name: this.userForm.value['name'],
-        email: this.userForm.value['email'],
-        age: String(this.userForm.value['age']),
-        password: "password"
-      })
+      if (this.id) {
+        this.userService.updateUser(this.id, {
+          name: this.userForm.value['name'],
+          email: this.userForm.value['email'],
+          age: String(this.userForm.value['age']),
+          password: 'password',
+        });
+      } else {
+        this.userService.createUser({
+          name: this.userForm.value['name'],
+          email: this.userForm.value['email'],
+          age: String(this.userForm.value['age']),
+          password: 'password',
+        });
+      }
     }
   }
 }
