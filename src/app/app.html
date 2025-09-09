@@ -1,4 +1,13 @@
-<nav><span>User CRUD</span><a routerLink="">Home</a><a routerLink="create">Create</a></nav>
+<nav>
+    <span>User CRUD</span>
+    <a routerLink="">Home</a>
+    <a routerLink="create">Create</a>
+    @if(isLogin){
+        <a href="" (click)="logout($event)">Logout</a>
+    }@else{
+        <a routerLink="login">Login</a>
+    }
+</nav>
 <section class="messaje">{{message()}}</section>
 <section class="pages">
 <router-outlet />

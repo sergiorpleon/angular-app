@@ -1,0 +1,12 @@
+<h2>Login page!</h2>
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <div>
+    <span>Email:</span>
+    <input name="email" type="email" formControlName="email" />
+  </div>
+  <div>
+    <span>Password:</span>
+    <input name="password" type="password" formControlName="password" />
+  </div>
+  <button type="submit">Submit</button>
+</form>
